@@ -181,3 +181,47 @@ if st.button("SCAN DIAMOND NOW", type="primary"):
             st.image(cv2.cvtColor(metrics["preview"], cv2.COLOR_BGR2RGB), use_container_width=True)
     else:
         st.info("Video download/access ન થતાં (login/timeout) ફક્ત link/page text પરથી table બતાવ્યું છે.")
+def extract_diamond_row(url: str, html: str, metrics: dict | None) -> dict:
+    blob = f"{url} {html}"
+
+    shape_m = re.search(
+        r"\b(round|princess|emerald|oval|pear|cushion|marquise|radiant|heart|asscher)\b",
+        blob,
+        re.I,
+    )
+    carat_m = re.search(
+        r"(?:carat|ct|weight|size)[=:%_\-\s\"']+([0-5]?\.\d{1,2}|\d{1,2}\.\d{2})",
+        blob,
+        re.I,
+    )
+    color_m = re.search(
+        r"(?:color|col|grade)[=:%_\-\s\"']+([DEFGHJKLMN])\b",
+        blob,
+        re.I,
+    )
+    clarity_m = re.search(
+        r"(?:clarity|clar)[=:%_\-\s\"']+(FL|IF|VVS1|VVS2|VS1|VS2|SI1|SI2|I1|I2|I3)\b",
+        blob,
+        re.I,
+    )
+
+    est_col = "Est. G-J"
+    est_clarity = "Est. VS-SI"
+    if metrics:
+        b = metrics["brightness"]
+        s = metrics["sharpness"]
+        if b > 195:
+            est_col = "Est. D-F"
+        elif b < 90:
+            est_col = "Est. K-M"
+        if s > 220:
+            est_clarity = "Est. VVS-VS"
+        elif s < 70:
+            est_clarity = "Est. SI-I"
+
+    return {
+        "Shape": shape_m.group(1).title() if shape_m else "Round (Est.)",
+        "Carat": carat_m.group(1) if carat_m else "Est. 0.50",
+        "Col": color_m.group(1).upper() if color_m else est_col,
+        "Clarity": clarity_m.group(1).upper() if clarity_m else est_clarity,
+    }
