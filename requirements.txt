@@ -8,3 +8,24 @@ requests>=2.31.0
 yt-dlp>=2024.3.10
 beautifulsoup4
 numpy
+import pandas as pd
+
+def extract_specs_from_url_and_text(url: str, html_text: str = "") -> dict:
+    # 1. URL query/path mathi basic hints
+    shape_match = re.search(r"(round|princess|emerald|oval|pear|cushion|marquise|radiant|heart)", url, re.I)
+    carat_match = re.search(r"(?:carat|ct|weight)[=:%_-](\d+(?:\.\d+)?)", url + " " + html_text, re.I)
+    color_match = re.search(r"(?:color|col)[=:%_-]([DEFGHJKLMN])", url + " " + html_text, re.I)
+    clarity_match = re.search(r"(?:clarity|clar)[=:%_-](IF|VVS1|VVS2|VS1|VS2|SI1|SI2|I1|I2|I3|FL)", url + " " + html_text, re.I)
+
+    return {
+        "Shape": shape_match.group(1).title() if shape_match else "Visual Estimate",
+        "Carat": carat_match.group(1) if carat_match else "N/A",
+        "Col": color_match.group(1).upper() if color_match else "N/A",
+        "Clarity": clarity_match.group(1).upper() if clarity_match else "N/A",
+    }
+
+# SCAN DIAMOND NOW ni andar result batavva mate:
+specs = extract_specs_from_url_and_text(source_url or "")
+df = pd.DataFrame([specs])
+st.subheader("Diamond Summary")
+st.dataframe(df, use_container_width=True, hide_index=True)
