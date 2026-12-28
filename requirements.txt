@@ -2,3 +2,9 @@ streamlit>=1.32.0
 opencv-python-headless>=4.9.0
 requests>=2.31.0
 yt-dlp>=2024.3.10
+streamlit>=1.32.0
+opencv-python-headless>=4.9.0
+requests>=2.31.0
+yt-dlp>=2024.3.10
+beautifulsoup4
+numpy
