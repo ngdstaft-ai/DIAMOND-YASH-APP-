@@ -1,32 +1,19 @@
-# Diamond AI Scanner
+# DIAMOND AI SCANNER — Updated
 
-A Streamlit application that extracts representative frames from an uploaded diamond video
-and asks an OpenAI vision model for a cautious visual analysis.
+This version supports:
+- Upload Video
+- Direct MP4/MOV/WEBM video URL
+- Publicly accessible YouTube video URL (via yt-dlp)
+- Public VDB/page URL when the page exposes a direct video URL
 
-## Requirements
-- Python 3.10 or newer
-- An OpenAI API key with API access and billing configured
-- Internet connection
+## Deploy on Streamlit Community Cloud
+1. Replace the repository's `app.py` with this updated `app.py`.
+2. Replace `requirements.txt` with the included file.
+3. Commit the changes to GitHub.
+4. In Streamlit Cloud, open your app and it should rebuild automatically.
 
-## Run on Windows
-1. Install Python from https://www.python.org/downloads/
-2. Extract this ZIP file.
-3. Open Command Prompt in the extracted `diamond_ai_scanner` folder.
-4. Run:
-
-   ```bash
-   python -m venv .venv
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   streamlit run app.py
-   ```
-
-5. The app opens in your browser. Paste your OpenAI API key into the sidebar.
-6. Upload an MP4/MOV/AVI/M4V/WEBM diamond video and click **SCAN DIAMOND NOW**.
-
-## Important
-- Keep your API key private. Do not put it in source code or share screenshots containing it.
-- API calls may incur charges.
-- Carat cannot be reliably inferred from an ordinary video without a calibrated size reference.
-- Color and clarity are visual estimates only. This app is not a GIA/IGI-certified grading system.
-- This starter version supports video upload. It intentionally does not download arbitrary URLs.
+## Important limitations
+- YouTube videos must be accessible to the downloader. Private, age-restricted, DRM-protected, or otherwise blocked videos may fail.
+- VDB pages that require login, cookies, permissions, or protected APIs cannot be bypassed. If the VDB page does not expose a public video URL, download the video yourself and use Upload Video.
+- OpenAI API key is entered in the app sidebar. Do not put it in GitHub code or share it with anyone.
+- AI output is only a visual estimate, not GIA/IGI certification. Carat cannot be reliably measured without a calibrated scale.
